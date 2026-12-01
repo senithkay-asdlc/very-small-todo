@@ -10,3 +10,4 @@ Rules that apply to more than one feature.
 ## Decisions
 
 - Web app built as a TypeScript + React single-page app; services in Ballerina. \[org default\]
+
