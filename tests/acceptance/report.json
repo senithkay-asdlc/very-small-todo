@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-12-01T09:04:59.837Z",
+  "commit": "8077fda2969b8864afc784da159492d244b5bcf0",
+  "baseUrl": "http://http-very-small-to-development-default-99ec3894.openchoreoapis.localhost:19080/",
+  "isolation": "Todos are per-user and the test accounts were fresh, so scenarios were ordered so each Given held (empty list first, then built up, deleting back to one item for the delete scenario). Maya/Ravi are the two published test logins; assertions were made on the user's own list, re-read after reload. Not a fresh container per scenario, so later scenarios share Maya's list (noted where it mattered).",
+  "captureWindow": {
+    "first": "2026-12-01T09:03:12.275Z",
+    "last": "2026-12-01T09:04:59.804Z"
+  },
+  "scenarios": [
+    {
+      "feature": "F1 Todos",
+      "featureFile": "specs/validation/acceptance/F1-todos.feature",
+      "line": 6,
+      "rule": "A todo needs a non-empty title",
+      "scenario": "Adding a todo",
+      "tags": [
+        "@story-F1.1",
+        "@story-F1.7"
+      ],
+      "outcome": "passed",
+      "steps": [
+        {
+          "text": "Maya has no todos",
+          "keyword": "Given",
+          "command": "agent-browser wait --text \"No todos yet\" --timeout 3000 (before)",
+          "exit": 0
+        },
+        {
+          "text": "Maya adds a todo titled \"Buy oat milk\"",
+          "keyword": "When",
+          "command": "agent-browser fill @e23 \"Buy oat milk\"; agent-browser click @e18 — UI"
+        },
+        {
+          "text": "her list shows \"Buy oat milk\" as not done",
+          "keyword": "Then",
+          "command": "agent-browser get text tbody",
+          "exit": 0,
+          "observed": "row: Buy oat milk | Not done | actions Mark done/Edit/Delete"
+        }
+      ]
+    },
+    {
+      "feature": "F1 Todos",
+      "featureFile": "specs/validation/acceptance/F1-todos.feature",
+      "line": 12,
+      "rule": "A todo needs a non-empty title",
+      "scenario": "An empty title is refused",
+      "tags": [
+        "@story-F1.1",
+        "@story-F1.7",
+        "@negative"
+      ],
+      "outcome": "passed",
+      "steps": [
+        {
+          "text": "Maya has no todos",
+          "keyword": "Given",
+          "command": "agent-browser wait --text \"No todos yet\" --timeout 3000",
+          "exit": 0
+        },
+        {
+          "text": "Maya tries to add a todo with an empty title",
+          "keyword": "When",
+          "command": "agent-browser click @e18 (Add, enabled, title empty) — UI"
+        },
+        {
+          "text": "her list still has no todos",
+          "keyword": "Then",
+          "command": "agent-browser wait --text \"No todos yet\" --timeout 3000",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "feature": "F1 Todos",
+      "featureFile": "specs/validation/acceptance/F1-todos.feature",
+      "line": 20,
+      "rule": "Maya sees her todos in one list, newest first",
+      "scenario": "Newest todo on top",
+      "tags": [
+        "@story-F1.2"
+      ],
+      "outcome": "passed",
+      "steps": [
+        {
+          "text": "Maya has added \"Send invoice to Acme\" and then \"Buy oat milk\"",
+          "keyword": "Given",
+          "command": "two UI adds in that order"
+        },
+        {
+          "text": "Maya opens her list",
+          "keyword": "When",
+          "command": "agent-browser reload"
+        },
+        {
+          "text": "\"Buy oat milk\" is listed above \"Send invoice to Acme\"",
+          "keyword": "Then",
+          "command": "agent-browser get text tbody",
+          "exit": 0,
+          "observed": "row 1 Buy oat milk (9:03:42), row 2 Send invoice to Acme (9:03:40)"
+        }
+      ]
+    },
+    {
+      "feature": "F1 Todos",
+      "featureFile": "specs/validation/acceptance/F1-todos.feature",
+      "line": 29,
+      "rule": "Only the owner sees a todo",
+      "scenario": "Another user's todos are not shown",
+      "tags": [
+        "@story-F1.2",
+        "@negative"
+      ],
+      "outcome": "passed",
+      "steps": [
+        {
+          "text": "Maya has a todo \"Book dentist appointment\"",
+          "keyword": "Given",
+          "command": "UI add as test-signedinuser (Maya had 5 todos in total)"
+        },
+        {
+          "text": "Ravi opens his list",
+          "keyword": "When",
+          "command": "logged out, signed in as test-signedinuser-2 via UI; app opened /todos"
+        },
+        {
+          "text": "Ravi's list does not contain any todo of Maya's",
+          "keyword": "Then",
+          "command": "agent-browser eval 'document.querySelectorAll(\"tbody tr\").length' and includes(\"dentist\")",
+          "exit": 0,
+          "observed": "1 row (the empty-state row 'No todos yet'); header count 0; page text lacks 'dentist'"
+        }
+      ]
+    },
+    {
+      "feature": "F1 Todos",
+      "featureFile": "specs/validation/acceptance/F1-todos.feature",
+      "line": 37,
+      "rule": "A todo can be marked done and not done again",
+      "scenario": "Completing and reopening a todo",
+      "tags": [
+        "@story-F1.3"
+      ],
+      "outcome": "passed",
+      "steps": [
+        {
+          "text": "Maya has a todo \"Renew library card\" that is not done",
+          "keyword": "Given",
+          "command": "UI add; row showed Not done"
+        },
+        {
+          "text": "Maya marks it done and then marks it not done",
+          "keyword": "When",
+          "command": "click Mark done (row showed Done), then click Mark not done — UI"
+        },
+        {
+          "text": "the todo \"Renew library card\" is shown as not done",
+          "keyword": "Then",
+          "command": "agent-browser reload; agent-browser eval (row cells)",
+          "exit": 0,
+          "observed": "Renew library card|Not done (after reload)"
+        }
+      ]
+    },
+    {
+      "feature": "F1 Todos",
+      "featureFile": "specs/validation/acceptance/F1-todos.feature",
+      "line": 45,
+      "rule": "Maya can edit a todo's title but not blank it",
+      "scenario": "Renaming a todo",
+      "tags": [
+        "@story-F1.4",
+        "@story-F1.7"
+      ],
+      "outcome": "passed",
+      "steps": [
+        {
+          "text": "Maya has a todo \"Buy milk\"",
+          "keyword": "Given",
+          "command": "UI add; top row Buy milk"
+        },
+        {
+          "text": "Maya changes its title to \"Buy oat milk\"",
+          "keyword": "When",
+          "command": "click Edit; fill title; click Save — UI"
+        },
+        {
+          "text": "her list shows \"Buy oat milk\" and no \"Buy milk\"",
+          "keyword": "Then",
+          "command": "agent-browser reload; agent-browser eval (row titles)",
+          "exit": 0,
+          "observed": "[\"Buy oat milk\",\"Renew library card\",\"Buy oat milk\",\"Send invoice to Acme\"] — no \"Buy milk\" row (a second \"Buy oat milk\" is from an earlier scenario)"
+        }
+      ]
+    },
+    {
+      "feature": "F1 Todos",
+      "featureFile": "specs/validation/acceptance/F1-todos.feature",
+      "line": 51,
+      "rule": "Maya can edit a todo's title but not blank it",
+      "scenario": "Blanking a title is refused",
+      "tags": [
+        "@story-F1.4",
+        "@story-F1.7",
+        "@negative"
+      ],
+      "outcome": "passed",
+      "steps": [
+        {
+          "text": "Maya has a todo \"Buy milk\"",
+          "keyword": "Given",
+          "command": "UI add; row visible"
+        },
+        {
+          "text": "Maya tries to change its title to an empty one",
+          "keyword": "When",
+          "command": "click Edit; agent-browser fill @e176 \"\"; click Save (@e174) — UI"
+        },
+        {
+          "text": "the todo is still titled \"Buy milk\"",
+          "keyword": "Then",
+          "command": "agent-browser reload; agent-browser eval (row titles)",
+          "exit": 0,
+          "observed": "[\"Buy milk\",\"Renew library card\",\"Buy oat milk\",\"Send invoice to Acme\"] — no blank-titled row"
+        }
+      ]
+    },
+    {
+      "feature": "F1 Todos",
+      "featureFile": "specs/validation/acceptance/F1-todos.feature",
+      "line": 59,
+      "rule": "Deleting a todo is permanent",
+      "scenario": "Deleting a todo",
+      "tags": [
+        "@story-F1.5"
+      ],
+      "outcome": "passed",
+      "steps": [
+        {
+          "text": "Maya has a list with exactly one todo \"Buy oat milk\"",
+          "keyword": "Given",
+          "command": "carried over from Adding a todo; list count 1"
+        },
+        {
+          "text": "Maya deletes \"Buy oat milk\"",
+          "keyword": "When",
+          "command": "agent-browser click @e36 (Delete button) — UI"
+        },
+        {
+          "text": "her list has no todos",
+          "keyword": "Then",
+          "command": "agent-browser reload; agent-browser wait --text \"No todos yet\" --timeout 4000",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "feature": "F1 Todos",
+      "featureFile": "specs/validation/acceptance/F1-todos.feature",
+      "line": 67,
+      "rule": "An empty list shows an empty-list message",
+      "scenario": "First visit",
+      "tags": [
+        "@story-F1.6"
+      ],
+      "outcome": "passed",
+      "steps": [
+        {
+          "text": "Maya has no todos",
+          "keyword": "Given",
+          "command": "fresh test account signed in; list header count 0"
+        },
+        {
+          "text": "Maya opens her list",
+          "keyword": "When",
+          "command": "agent-browser open <app> (signed in via UI)"
+        },
+        {
+          "text": "she sees a message that she has no todos yet",
+          "keyword": "Then",
+          "command": "agent-browser wait --text \"No todos yet\" --timeout 3000",
+          "exit": 0
+        }
+      ]
+    }
+  ]
+}
