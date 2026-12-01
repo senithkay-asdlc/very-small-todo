@@ -1,0 +1,17 @@
+{
+  "name": "todo-api",
+  "type": "service",
+  "version": "0.1.0",
+  "language": "Ballerina",
+  "buildpack": "docker",
+  "appPath": "todo-api",
+  "entrypoint": "deployment/service",
+  "exposure": "internet",
+  "dependencies": [
+    { "kind": "platform-resource", "name": "user-auth", "resourceType": "idp-app" },
+    { "kind": "platform-resource", "name": "todo-db", "resourceType": "postgres-cnpg" }
+  ],
+  "description": "Single backend service owning todos: lists, creates, edits, completes and deletes the signed-in caller's own todos in its dedicated PostgreSQL database, resolving the owner from the gateway assertion subject. Deploys separately from the browser app because it holds the data and credentials. Does not serve the UI or issue tokens.",
+  "stories": ["F1.1", "F1.2", "F1.3", "F1.4", "F1.5", "F1.6", "F1.7"],
+  "skillsPinned": ["openapi-conventions", "ballerina", "idp-authentication", "api-management"]
+}

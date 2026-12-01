@@ -1,0 +1,17 @@
+{
+  "name": "todo-webapp",
+  "type": "web-application",
+  "version": "0.1.0",
+  "language": "TypeScript",
+  "buildpack": "docker",
+  "appPath": "todo-webapp",
+  "entrypoint": "deployment/web-application",
+  "exposure": "internet",
+  "dependencies": [
+    { "kind": "component", "name": "todo-api", "description": "Lists, adds, edits, completes and deletes the signed-in user's todos." },
+    { "kind": "platform-resource", "name": "user-auth", "resourceType": "idp-app" }
+  ],
+  "description": "The single-page React app where a signed-in user manages their todo list: one list, add form, inline edit, done toggle and delete. Signs in through SSO and calls only todo-api. Holds no credentials and no data of its own.",
+  "stories": ["F1.1", "F1.2", "F1.3", "F1.4", "F1.5", "F1.6", "F1.7"],
+  "skillsPinned": ["react-webapp", "oxygen-ui-design-system", "idp-authentication"]
+}

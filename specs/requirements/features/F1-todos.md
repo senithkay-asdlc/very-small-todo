@@ -19,3 +19,6 @@ A signed-in user adds, completes, edits and deletes their own todos, kept in a d
 - A todo holds a title and a done flag only.
 - Done todos stay in the same list, shown struck through.
 - Deleting is permanent, with no trash and no confirmation prompt.
+- A new todo starts not done. *assumed*
+- A title is at most 200 characters; surrounding spaces are trimmed. *assumed*
+- A person who signs in but has not been added to the todo users group sees a no-access page. *assumed*

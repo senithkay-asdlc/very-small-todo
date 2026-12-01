@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 3,
+  "name": "Very Small Todo",
+  "entryScreen": "screen.todos",
+  "roles": [{ "id": "SignedInUser", "name": "Signed-in user" }],
+  "states": [
+    { "id": "state.default", "name": "Default" },
+    { "id": "state.empty", "name": "No todos" },
+    { "id": "state.validation-error", "name": "Empty title refused" },
+    { "id": "state.failed", "name": "Todos failed to load" }
+  ],
+  "screens": [
+    { "id": "screen.todos", "name": "My todos", "roleIds": ["SignedInUser"] },
+    { "id": "screen.account", "name": "Account", "roleIds": ["SignedInUser"] },
+    { "id": "screen.signed-out", "name": "Signed out", "roleIds": ["SignedInUser"] }
+  ],
+  "flows": [
+    { "id": "flow.add-todo", "name": "Add a todo", "roleId": "SignedInUser", "screenIds": ["screen.todos"] },
+    { "id": "flow.complete-todo", "name": "Complete and edit a todo", "roleId": "SignedInUser", "screenIds": ["screen.todos"] },
+    { "id": "flow.delete-todo", "name": "Delete a todo", "roleId": "SignedInUser", "screenIds": ["screen.todos"] }
+  ]
+}

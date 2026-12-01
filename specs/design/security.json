@@ -1,0 +1,32 @@
+{
+  "version": 3,
+  "permissions": [
+    {
+      "resource": "todos",
+      "component": "todo-api",
+      "description": "A user's own todos",
+      "actions": [
+        { "handle": "read", "description": "List the caller's own todos" },
+        { "handle": "create", "description": "Add a todo to the caller's own list" },
+        { "handle": "update", "description": "Edit the title or done flag of the caller's own todo" },
+        { "handle": "delete", "description": "Permanently delete the caller's own todo" }
+      ]
+    }
+  ],
+  "groups": [
+    { "name": "Todo Users", "description": "People allowed to use the todo app" }
+  ],
+  "roles": [
+    {
+      "name": "SignedInUser",
+      "description": "Signed-in user who adds, completes, edits and deletes their own todos. Never sees another user's todos.",
+      "stories": ["F1.1", "F1.2", "F1.3", "F1.4", "F1.5", "F1.6", "F1.7"],
+      "grants": ["todos:read", "todos:create", "todos:update", "todos:delete"],
+      "assignTo": ["Todo Users"]
+    }
+  ],
+  "testUsers": [
+    { "username": "test-signedinuser", "roles": ["SignedInUser"] },
+    { "username": "test-signedinuser-2", "roles": ["SignedInUser"] }
+  ]
+}
