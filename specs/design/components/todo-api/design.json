@@ -7,11 +7,55 @@
   "appPath": "todo-api",
   "entrypoint": "deployment/service",
   "exposure": "internet",
-  "dependencies": [
-    { "kind": "platform-resource", "name": "user-auth", "resourceType": "idp-app" },
-    { "kind": "platform-resource", "name": "todo-db", "resourceType": "postgres-cnpg" }
+  "stories": [
+    "F1.1",
+    "F1.2",
+    "F1.3",
+    "F1.4",
+    "F1.5",
+    "F1.6",
+    "F1.7"
   ],
   "description": "Single backend service owning todos: lists, creates, edits, completes and deletes the signed-in caller's own todos in its dedicated PostgreSQL database, resolving the owner from the gateway assertion subject. Deploys separately from the browser app because it holds the data and credentials. Does not serve the UI or issue tokens.",
-  "stories": ["F1.1", "F1.2", "F1.3", "F1.4", "F1.5", "F1.6", "F1.7"],
-  "skillsPinned": ["openapi-conventions", "ballerina", "idp-authentication", "api-management"]
+  "dependencies": [
+    {
+      "kind": "platform-resource",
+      "name": "user-auth",
+      "resourceType": "idp-app",
+      "wiring": {
+        "ref": "very-small-todo-user-auth",
+        "envBindings": {
+          "client_id": "USER_AUTH_CLIENT_ID",
+          "issuer": "USER_AUTH_ISSUER",
+          "jwks_url": "USER_AUTH_JWKS_URL",
+          "resource": "USER_AUTH_RESOURCE",
+          "scopes": "USER_AUTH_SCOPES"
+        }
+      }
+    },
+    {
+      "kind": "platform-resource",
+      "name": "todo-db",
+      "resourceType": "postgres-cnpg",
+      "wiring": {
+        "ref": "very-small-todo-todo-db",
+        "envBindings": {
+          "dbname": "TODO_DB_DBNAME",
+          "host": "TODO_DB_HOST",
+          "password": "TODO_DB_PASSWORD",
+          "port": "TODO_DB_PORT",
+          "user": "TODO_DB_USER"
+        }
+      }
+    }
+  ],
+  "exposesAPI": {
+    "auth": "end-user-required"
+  },
+  "skillsPinned": [
+    "openapi-conventions",
+    "ballerina",
+    "idp-authentication",
+    "api-management"
+  ]
 }
