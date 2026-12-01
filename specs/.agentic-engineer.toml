@@ -1,0 +1,4 @@
+apiVersion = "agentic-engineer/v1"
+name = "very-small-todo"
+createdAt = "2026-12-01T08:39:27Z"
+idea = "very small todo app with login and database"
